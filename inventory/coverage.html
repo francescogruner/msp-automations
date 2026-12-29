@@ -1,0 +1,523 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-AWf6qlv5GLUAKy0XqOMm2lz/hXDyVvSwhh/eiUFf68g='; style-src 'sha256-PMl/wQJBZbVGi2vuVfyMvYkR9u8ZP0iDJV9QmRIiC14='; img-src data:; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta name="robots" content="noindex,nofollow">
+<link rel="icon" href="data:,">
+<title>NinjaOne × HaloPSA · MSP In Cloud</title>
+<style>
+:root{color-scheme:dark;--bg:#0b100f;--paper:#121b18;--txt:#f4f8f6;--low:#b6c4bd;--line:#35443e;--accent:#bcf877;--sub:#203922;--alert:#ffd49f;--wash:#183326;font:16px/1.53 "Segoe UI",system-ui,sans-serif}
+html.light{color-scheme:light;--bg:#f4f7f3;--paper:#fff;--txt:#10251c;--low:#445c52;--line:#c3d2c9;--accent:#265d25;--sub:#e9f8d7;--alert:#874314;--wash:#e5efdc}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+body,h1,h2,h3,p{margin:0}
+body{background:radial-gradient(ellipse 52% 450px at 85% 180px,var(--wash),transparent),var(--bg);color:var(--txt);min-height:100vh;overflow-wrap:anywhere}
+header{border-bottom:1px solid var(--line)}
+main,nav,footer{width:min(90%,1080px);margin:auto}
+nav,footer,.brand,.label,.section-top,.actions,.confirm,.toolbar,.paging,.samples{display:flex;align-items:center;gap:12px}
+nav{padding:15px 0}
+.brand{font-weight:730;font-size:20px;letter-spacing:-.043em;margin-right:auto}
+button,select,input{font:inherit;cursor:pointer}
+button,select,.pick{border-radius:11px;background:var(--paper);color:var(--txt);border:1px solid var(--line);font-size:15px;line-height:1.35;padding:12px 15px;min-height:46px;font-weight:625;transition:border-color .15s,background-color .15s}
+button:hover:enabled,.pick:hover,select:hover,.drop{border-color:var(--accent)}
+.primary{background:#c6ff67;color:#102008;border-color:#96c64c;padding-inline:20px}
+.primary:hover:enabled{background:#d7ff93;border-color:#70983a}
+button:disabled{opacity:.5;cursor:default}
+:is(button,summary,input,select):focus-visible,.pick:focus-within{outline:3px solid var(--accent);outline-offset:3px}
+nav button{display:grid;place-items:center;min-height:42px;width:42px;padding:0}
+.hero{display:grid;grid-template-columns:1.45fr 1fr;gap:8%;align-items:center;padding:clamp(35px,5vw,63px) 0}
+.label{font:650 12px/1.4 ui-monospace,Consolas,monospace;text-transform:uppercase;letter-spacing:.085em;color:var(--accent)}
+.label i{display:inline-block;width:8px;height:8px;background:currentColor;border-radius:100%}
+h1,h2,h3{letter-spacing:-.049em;line-height:1.07;font-weight:695;text-wrap:balance}
+h1{font-size:clamp(42px,5.3vw,67px);margin:15px 0 17px}
+h2{font-size:clamp(25px,3vw,34px)}
+h3{font-size:24px}
+p,footer{color:var(--low);text-wrap:pretty}
+.hero p{font-size:18px;max-width:49ch}
+.actions{margin-top:22px;flex-wrap:wrap}
+aside{padding:22px 0;border-block:1px solid var(--line)}
+.hero aside p,#explain,#results>p:last-child,details p{font-size:15px}
+.art{width:85%;max-width:275px;display:block;margin:20px auto;color:var(--accent)}
+.input,#results{border-top:1px solid var(--line);padding-block:27px}
+.section-top,.toolbar,.paging,footer{justify-content:space-between;flex-wrap:wrap}
+.section-top{margin-bottom:20px}
+#sources,.fields,.metrics{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+article{border:1px solid var(--line);background:var(--paper);border-radius:19px;padding:clamp(16px,2.1vw,25px)}
+article h3{display:flex;align-items:center;gap:12px}
+article h3 span{font:600 14px ui-monospace,monospace;color:var(--accent)}
+.pick{display:flex;align-items:center;position:relative;cursor:pointer;gap:14px;min-height:68px;padding:15px;margin-top:18px;background:var(--bg);border-style:dashed}
+.pick span{font-size:23px;font-weight:400;line-height:1;color:var(--accent)}
+.pick input{position:absolute;inset:0;opacity:0;width:100%;height:100%}
+.pick b{font-weight:650;word-break:break-word}
+.fields{margin-top:17px}
+.fields label,.toolbar label{font-size:14px;font-weight:600;min-width:0}
+select{display:block;width:100%;padding:10px 24px 10px 11px;font-size:16px;font-weight:460;text-overflow:ellipsis;background:var(--bg);margin-top:5px}
+.fields label:last-child{grid-column:1/-1;color:var(--accent)}
+article p{margin-top:12px;font-size:14px}
+.alert,#problem{color:var(--alert);font-size:15px}
+#problem{margin-top:12px}
+details{margin-top:18px}
+summary{cursor:pointer;color:var(--accent);font-weight:620;padding-block:9px}
+details p{max-width:80ch;margin:9px 0}
+.samples{flex-wrap:wrap;margin:15px 0}
+.confirm{max-width:70ch;align-items:flex-start;cursor:pointer;margin:12px 0 20px}
+input[type=checkbox]{flex-shrink:0;margin:3px 0;width:19px;height:19px;accent-color:#699f32}
+#results{scroll-margin:20px}
+#results-head{outline:none}
+.metrics{grid-template-columns:repeat(3,minmax(0,1fr));background:var(--paper);padding:22px;margin:17px 0;border:1px solid var(--line);border-radius:16px}
+.metrics b{display:block;font-size:36px;font-weight:625;line-height:1.1;letter-spacing:-.045em;margin-bottom:5px}
+.metrics div{font-size:14px}.metrics div:first-child b{color:var(--accent)}.metrics div:last-child b{color:var(--alert)}
+.toolbar{align-items:flex-end;margin-top:24px}
+#found{margin:19px 0 10px;font:14px/1.5 ui-monospace,monospace}
+.entry{display:grid;grid-template-columns:1.1fr 1fr 1fr;gap:20px;align-items:start;border-top:1px solid var(--line);padding:15px 0}
+.entry strong,.entry span{display:block}
+.entry strong{font-weight:650}
+.entry small{display:block;font-size:13px;font-weight:600;color:var(--low);margin-bottom:3px}
+.entry div:first-child small{color:var(--alert)}
+.entry div:first-child strong{font:600 16px/1.5 ui-monospace,monospace}
+.entry span{font-size:15px}
+.paging{margin:8px 0 18px;font-size:14px}
+footer{padding:24px 0 33px;border-top:1px solid var(--line);font-size:14px}
+@media(max-width:770px){
+.hero,#sources{grid-template-columns:minmax(0,1fr);gap:22px}
+.hero{padding-block:30px}
+.art{display:none}
+aside{border:0;padding:0}
+.hero p{font-size:16px}
+.hero aside p{margin-top:6px;font-size:14px}
+.entry{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.entry div:first-child{grid-column:1/-1}
+.metrics{padding:16px;gap:13px}
+}
+@media(max-width:480px){
+nav{gap:7px}.brand{font-size:18px;gap:8px}.brand svg{width:28px}
+h1{font-size:clamp(33px,10.2vw,45px)}.fields{gap:13px}
+.toolbar>*{width:100%}.paging button,.actions button{padding-inline:11px}
+.metrics{grid-template-columns:1fr}
+.metrics div{display:flex;align-items:center;gap:11px}.metrics b{min-width:2ch;font-size:26px;margin:0}
+}
+@media(max-width:375px){.fields{grid-template-columns:1fr}.actions button:first-child{flex:1}.paging{gap:5px}.paging button{padding:9px}}
+</style>
+</head>
+<body>
+<header><nav>
+<div class="brand"><svg aria-hidden="true" viewBox="0 0 48 48" width="32" height="32"><rect width="48" height="48" rx="14" fill="#c6ff67"/><path d="M7 35V13h6l11 11 11-11h6v22h-7V23L24 33 14 23v12z M18 12h12l-6 6z" fill="#101611"/></svg> MSP In Cloud</div>
+<button id="mode" aria-label="Theme"><svg aria-hidden="true" width="19" height="19" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="10" cy="10" r="8"/><path fill="currentColor" d="M10 2a8 8 0 1 1 0 16Z"/></svg></button>
+<button id="lang">IT</button>
+</nav></header>
+<main>
+<noscript>Enable JavaScript to compare CSV files locally. Attiva JavaScript per confrontare i file CSV in locale.</noscript>
+<section class="hero">
+<div>
+<div class="label"><i></i> NinjaOne <span aria-hidden="true">×</span> HaloPSA</div>
+<h1 data-it="I due inventari coincidono?">Do both inventories agree?</h1>
+<p data-it="Scegli un cliente e confronta i dispositivi per numero di serie. Trova le differenze da verificare prima di consegnare il report.">Compare one client’s devices by serial number. Find differences to review before sending a report.</p>
+<div class="actions"><button id="demo" class="primary" data-it="Prova con dati di esempio →">Try sample data →</button><button id="reset" data-it="Azzera" disabled>Clear</button></div>
+</div>
+<aside aria-label="CSV">
+<div class="label" data-it="Solo sul tuo dispositivo">On this device only</div>
+<svg class="art" aria-hidden="true" viewBox="0 0 310 96" fill="none" stroke="currentColor" stroke-width="1.3">
+<defs><g id="sheet"><rect width="72" height="82" rx="10"/><path opacity=".6" d="M1 22h70M14 37h45M14 51h45M14 65h45M27 29v43"/><path stroke-width="4" stroke-linecap="round" d="M14 12h4m9 0h4"/></g></defs>
+<use href="#sheet" x="6" y="7"/><use href="#sheet" x="232" y="7"/>
+<path opacity=".55" d="M78 26h20c15 0 10 22 31 22m-51 21h20c15 0 10-21 31-21m53 0c22 0 14-22 31-22h19m-50 22c22 0 14 21 31 21h19"/>
+<circle cx="155" cy="48" r="26"/><circle cx="151" cy="45" r="8"/><path d="M157 51l9 9" stroke-width="3" stroke-linecap="round"/>
+</svg>
+<p data-it="Il confronto avviene nel browser. Nessun caricamento online, nessuna modifica a NinjaOne o HaloPSA. I file che scarichi restano sul dispositivo.">Runs in your browser. No uploads or changes to NinjaOne or HaloPSA. Downloaded files remain on your device.</p>
+</aside>
+</section>
+<section class="input" aria-labelledby="input-head">
+<div class="section-top"><h2 id="input-head" data-it="Scegli i due CSV">Select two CSVs</h2><span id="demo-tag" class="label" data-it="Dati di esempio" hidden>Sample data</span></div>
+<div id="sources"></div>
+<details id="help"><summary data-it="Quali colonne servono?">Which columns do I need?</summary>
+<p data-it="Esporta i dispositivi dello stesso periodo e dello stesso tipo da entrambi i sistemi. Usa soltanto i dati necessari e autorizzati. Scegli un codice cliente univoco e il seriale hardware. Il nome del dispositivo è facoltativo e serve solo a evidenziare differenze.">Export the same period and device types from both systems. Use only necessary, authorised data. Choose a unique client ID and the hardware serial number. Device names are optional and used only to flag differences.</p>
+<p data-it="CSV UTF-8 con intestazioni univoche, separati da virgola, punto e virgola o tabulazione. Massimo 8 MiB e 50.000 righe per file. Rimuovi le colonne superflue. Mantieni i seriali come testo, compresi gli zeri iniziali.">Use UTF-8 CSV with unique headers separated by commas, semicolons or tabs. Up to 8 MiB and 50,000 rows per file. Remove unused columns. Keep serials as text, including leading zeroes.</p>
+<p data-it="Usa solo PC Windows approvati in NinjaOne e i corrispondenti beni in HaloPSA. Questo confronto considera ogni riga dei due clienti scelti. Il tipo è facoltativo. Desktop e Laptop corrispondono a WINDOWS_WORKSTATION, Printer a NMS_PRINTER. Gli altri tipi Halo richiedono verifica.">Use approved Windows workstations in NinjaOne and corresponding assets in HaloPSA. This check includes every row for the two selected client IDs. Type is optional. Desktop and Laptop map to WINDOWS_WORKSTATION, Printer to NMS_PRINTER. Other Halo types require review.</p>
+<div class="samples"><button id="sample0" data-it="CSV di esempio NinjaOne ↓">Sample NinjaOne CSV ↓</button><button id="sample1" data-it="CSV di esempio HaloPSA ↓">Sample HaloPSA CSV ↓</button></div>
+</details>
+<div id="choice" hidden>
+<label class="confirm"><input type="checkbox" id="same" autocomplete="off"><span id="accept"></span></label>
+<button id="run" class="primary" data-it="Confronta inventari →" disabled>Compare inventories →</button>
+</div>
+<p role="alert" id="problem" hidden></p>
+</section>
+<section id="results" aria-labelledby="results-head" hidden>
+<div class="section-top"><h2 tabindex="-1" id="results-head" data-it="Esito del confronto">Comparison results</h2><span id="badge" class="label"></span></div>
+<p id="scope"></p>
+<div class="metrics" id="stats"></div>
+<p id="checked"></p><p id="explain" data-it="Ogni seriale valido e univoco in entrambi i file forma una coppia. Ignoriamo maiuscole e spazi esterni. Ogni riga con seriale mancante, generico o ambiguo richiede verifica. Il nome da solo non identifica un dispositivo.">A valid serial occurring once in each file makes a pair. Case and outer spaces are ignored. Each row with a missing, generic or ambiguous serial needs review. A name alone never identifies a device.</p>
+<div class="toolbar"><label><span data-it="Filtra le eccezioni">Filter exceptions</span><select id="filter" autocomplete="off"></select></label><button id="download" data-it="Scarica tutte le eccezioni ↓">Download all exceptions ↓</button></div>
+<label class="confirm"><input type="checkbox" id="labels" autocomplete="off"><span data-it="Includi nel CSV anche nomi e tipi delle coppie con differenze">Include names and types of flagged pairs in the CSV</span></label>
+<p id="found" role="status"></p>
+<div id="list"></div>
+<div class="paging"><button id="prev" data-it="← Indietro">← Previous</button><span id="pager"></span><button id="next" data-it="Avanti →">Next →</button></div>
+<p data-it="Verifica gli esiti nelle fonti. Un dispositivo assente da un export può essere escluso da un filtro. Il CSV contiene seriali e identificativi. Conservalo in un luogo protetto.">Confirm findings in the source systems. An export filter may hide a device. The CSV contains serials and IDs. Keep it in a protected location.</p>
+</section>
+</main>
+<footer><span>MSP In Cloud · Made in Italy</span><span data-it="Confronto locale di inventari · v1">Local inventory comparison · v1</span></footer>
+<script>
+'use strict';
+(()=>{
+const $=id=>document.getElementById(id);
+let it=(navigator.language||'').toLowerCase().startsWith('it');
+const t=(a,b)=>it?b:a;
+const texts=[...document.querySelectorAll('[data-it]')].map(e=>[e,e.textContent]);
+const names=['NinjaOne','HaloPSA'],samples=["id,organizationId,nodeClass,approvalStatus,serialNumber,systemName\n100,42,WINDOWS_WORKSTATION,APPROVED,ABC-01,PC-01\n101,42,WINDOWS_WORKSTATION,APPROVED,ABC-02,PC-02\n102,42,WINDOWS_WORKSTATION,APPROVED,ABC-03,PC-03\n103,42,WINDOWS_WORKSTATION,APPROVED,ABC-04,PC-04\n104,42,WINDOWS_WORKSTATION,APPROVED,ABC-04,PC-04B\n105,42,WINDOWS_WORKSTATION,APPROVED,ABC-06,PC-06\n106,42,WINDOWS_WORKSTATION,APPROVED,ABC-07,PC-07\n107,42,WINDOWS_WORKSTATION,APPROVED,ABC-08,PC-08\n108,42,WINDOWS_WORKSTATION,APPROVED,,PC-09\n", "id,client_id,serial_number,asset_name,asset_type\n200,17,abc-01,pc-01,Desktop\n201,17,ABC-02,PC-02,Laptop\n202,17,ABC-04,PC-04,Desktop\n203,17,ABC-05,PC-05,Desktop\n204,17,ABC-06,PC-06-OLD,Laptop\n205,17,ABC-07,PC-07,Printer\n206,17,ABC-08,PC-08-OLD,Printer\n"];
+const keys=['client','serial','name','type','id'];
+const fields={
+ client:['Client ID *','Codice cliente *'],serial:['Hardware serial *','Seriale hardware *'],
+ name:['Device name','Nome dispositivo'],type:['Device type','Tipo dispositivo'],id:['Record ID','ID riga'],scope:['Select a client *','Seleziona il cliente *']
+};
+const aliases={
+ client:'client customer cliente azienda organization organizationname company companyname customername clientname organizationid organisationid organizationkey customerid clientid companyid accountid idcliente codicecliente tenantid idazienda codiceazienda',
+ serial:'serialnumber serial biosserialnumber systemserialnumber systembiosserialnumber hardwareidserial assetserial assetserialnumber numerodiserie numeroserie seriale matricola sn',
+ name:'systemname hostname machinename computername devicename displayname assetname nome nomeasset nomecomputer nomedispositivo name',
+ type:'nodeclass assettype typename assettypename devicetype type tipo tipoasset tipodispositivo',
+ id:'id deviceid inventoryid assetid recordid iddispositivo idasset'
+};
+const known=new Map(keys.flatMap(k=>aliases[k].split(' ').map(a=>[a,k])));
+const columns=['issue','serial','ninja_ids','halo_ids','ninja_name','halo_name','ninja_type','halo_type'];
+const messages={
+ file:['Use a UTF-8 CSV of up to 8 MiB.','Scegli un CSV UTF-8 di massimo 8 MiB.'],
+ encoding:['Save the CSV as UTF-8, then try again.','Salva il CSV in UTF-8 e riprova.'],
+ format:['Check quotes, separators and column counts. Use one header row.','Controlla virgolette, separatori e numero di colonne. Usa una sola riga di intestazioni.'],
+ size:['Export fewer columns or rows. Limit of 50,000 rows, 128 columns and 750,000 cells.','Riduci righe o colonne. Limite di 50.000 righe, 128 colonne e 750.000 celle.'],
+ headers:['Use unique, non-empty headers and at least one device.','Usa intestazioni univoche, senza celle vuote e almeno un dispositivo.'],
+ mapping:['Choose a different column for each field.','Seleziona una colonna diversa per ciascun campo.'],
+ client:['Choose the unique client code column. At least one code is missing or invalid.','Scegli la colonna del codice univoco cliente. Almeno un codice manca o è ambiguo.'],
+ many:['Use an export with fewer than 4,001 clients.','Esporta al massimo 4.000 clienti per file.'],
+ bad:['Check the selected columns for invalid characters or values over 256 characters.','Controlla nelle colonne scelte i caratteri non validi o i valori oltre 256 caratteri.'],
+ id:['Record IDs must be unique, non-empty and contain no | character.','Ogni ID riga deve essere univoco, valorizzato e privo di barre verticali.'],
+ choose:['Map serial and client columns, then select and confirm both clients.','Associa codice cliente e seriale, poi scegli e conferma entrambi i clienti.'],
+ same:['Choose two separate exports. The files have identical content.','Scegli due esportazioni diverse. I contenuti dei file coincidono.']
+};
+const labels={
+ missing_serial_ninja:['Invalid serial · NinjaOne','Seriale assente o non valido · NinjaOne'],
+ missing_serial_halo:['Invalid serial · HaloPSA','Seriale assente o non valido · HaloPSA'],
+ duplicate_ninja:['Duplicate · NinjaOne','Duplicato · NinjaOne'],duplicate_halo:['Duplicate · HaloPSA','Duplicato · HaloPSA'],
+ unseen_halo:['Missing in HaloPSA','Assente in HaloPSA'],unseen_ninja:['Missing in NinjaOne','Assente in NinjaOne'],
+ name_mismatch:['Different names','Nomi diversi'],type_mismatch:['Different types','Tipi diversi'],
+ missing_name_ninja:['Missing name · NinjaOne','Nome assente · NinjaOne'],missing_name_halo:['Missing name · HaloPSA','Nome assente · HaloPSA'],
+ missing_type_ninja:['Missing type · NinjaOne','Tipo assente · NinjaOne'],missing_type_halo:['Missing type · HaloPSA','Tipo assente · HaloPSA'],
+ unmapped_type_halo:['Check type mapping','Verifica il tipo di dispositivo']
+};
+const msg=code=>t(...(messages[code]||messages.format));
+const issue=code=>code.split('|').map(s=>t(...labels[s])).join(' + ');
+const fail=k=>{throw new Error(k)};
+const tidy=s=>s.toLowerCase().replace(/[\W_]+/g,'');
+const unsafe=/[\x00-\x1f\x7f-\x9f\u200b-\u200f\u2028-\u202e\u2060-\u206f\ufeff]/;
+const empty=new Set('NA NONE NULL UNKNOWN NOTAVAILABLE NOTSPECIFIED TOBEFILLEDBYOEM DEFAULTSTRING SYSTEMSERIALNUMBER NOSERIAL NOSERIALNUMBER NOTAPPLICABLE SERIALNUMBER OEM SCONOSCIUTO NESSUNO'.split(' '));
+function serial(s){
+ const v=s.trim().toUpperCase(),c=v.replace(/[^A-Z0-9]/g,'');
+ return !c||empty.has(c)||/^0+$/.test(c)?'':v;
+}
+function parse(raw){
+ const s=raw.replace(/^\uFEFF/,'').replace(/\r\n?/g,'\n');
+ let q=false,sep='';
+ for(let i=0;i<s.length;i++){
+  const c=s[i];
+  if(c==='"')q=!q;
+  if(!q&&c==='\n')break;
+  if(!q&&',;\t'.includes(c)){if(sep&&sep!==c)fail('format');sep=c}
+ }
+ if(!sep||s.includes('\0'))fail('format');
+ let a=[],v='',state=0,all=[],cells=0;
+ function add(){
+  if(a.length>=128||++cells>750000||v.length>16384)fail('size');
+  a.push(v);v='';state=0;
+ }
+ for(let i=0;i<=s.length;i++){
+  const c=i===s.length?'\n':s[i];
+  if(state===1){
+   if(c==='"'){if(s[i+1]==='"'){v+='"';i++}else state=2}
+   else v+=c;
+  }else if(c===sep||c==='\n'){
+   add();
+   if(c==='\n'){
+    if(a.length!==1||a[0]!==''){
+     if(all.length>=50001)fail('size');
+     if(all.length&&a.length!==all[0].length)fail('format');
+     all.push(a);
+    }
+    a=[];
+   }
+  }else if(state===2)fail('format');
+  else if(c==='"'){if(v)fail('format');state=1}
+  else v+=c;
+  if(v.length>16384)fail('size');
+ }
+ if(state===1)fail('format');
+ if(all.length<2)fail('headers');
+ const head=all.shift().map(x=>x.trim());
+ if(head.length<2||new Set(head.map(x=>x.toLowerCase())).size!==head.length||head.some(x=>!x||x.length>120||unsafe.test(x)))fail('headers');
+ return {head,rows:all};
+}
+const node=(tag,text)=>{const a=document.createElement(tag);if(text!=null)a.textContent=text;return a};
+const opt=(v,txt)=>new Option(txt,v);
+const src=[],ui=[];
+let epoch=0,demo=false,answer=null,page=0,error='';
+function clearResults(){
+ answer=null;error='';$('same').checked=false;$('list').replaceChildren();$('scope').textContent='';
+ $('stats').replaceChildren();$('results').hidden=true;$('problem').hidden=true;$('labels').checked=false;
+}
+function blank(){return {file:'',head:[],rows:[],map:{},clients:new Map(),scope:'',error:'',loading:false}}
+function reset(){
+ epoch++;demo=false;clearResults();
+ for(let i=0;i<2;i++){src[i]=blank();ui[i].input.value='';show(i)}
+ sync();
+}
+function loadData(i,text,file){
+ const d=Object.assign(blank(),parse(text),{file});src[i]=d;
+ for(const k of keys){
+  const found=d.head.map((h,n)=>known.get(tidy(h))===k?n:-1).filter(n=>n>=0);
+  d.map[k]=found.length===1?String(found[0]):'';
+ }
+ findClients(i);
+}
+function findClients(i){
+ const d=src[i];d.scope='';d.clients.clear();d.error='';
+ const chosen=Object.values(d.map).filter(Boolean);
+ if(new Set(chosen).size!==chosen.length){d.error='mapping';return}
+ if(!d.map.client)return;
+ for(const row of d.rows){
+  const k=row[d.map.client];
+  if(!k||k.trim()!==k||unsafe.test(k)||k.length>120||!serial(k)){d.error='client';break}
+  d.clients.set(k,(d.clients.get(k)||0)+1);
+  if(d.clients.size>4000){d.error='many';break}
+ }
+ if(d.error)d.clients.clear();
+}
+async function read(i,file){
+ if(!file)return;
+ if(demo)reset();
+ const d=src[i]=blank();clearResults();d.loading=true;d.file=file.name;show(i);sync();
+ const n=epoch;
+ try{
+  if(!/\.csv$/i.test(file.name)||!file.size||file.size>8388608)fail('file');
+  let text;
+  try{text=new TextDecoder('utf-8',{fatal:true}).decode(await file.arrayBuffer())}catch{fail('encoding')}
+  if(src[i]!==d||n!==epoch)return;
+  loadData(i,text,file.name);
+ }catch(e){if(src[i]!==d||n!==epoch)return;d.error=e.message;d.loading=false}
+ show(i);sync();
+}
+function setup(i){
+ const box=node('article'),title=node('h3'),pick=node('label'),file=node('b'),input=node('input'),status=node('p'),grid=node('div');
+ title.append(node('span','0'+(i+1)),names[i]);pick.className='pick';grid.className='fields';
+ input.type='file';input.accept='.csv,text/csv';input.id='csv'+i;input.autocomplete='off';
+ status.setAttribute('role','status');
+ pick.append(node('span','↑'),file,input);box.append(title,pick,status,grid);$('sources').append(box);
+ const selects={},texts={};
+ for(const k of [...keys,'scope']){
+  const label=node('label'),text=node('span'),sel=node('select');
+  sel.id=k+i;sel.autocomplete='off';selects[k]=sel;texts[k]=text;label.append(text,sel);grid.append(label);
+  sel.onchange=()=>{
+   clearResults();
+   const d=src[i];
+   if(k==='scope')d.scope=sel.value;
+   else{d.map[k]=sel.value;const keep=d.scope;findClients(i);if(k!=='client'&&d.clients.has(keep))d.scope=keep}
+   show(i);sync();
+  };
+ }
+ input.onchange=()=>{const f=input.files[0];input.value='';read(i,f)};
+ pick.ondragover=e=>{e.preventDefault();pick.classList.add('drop')};
+ pick.ondragleave=()=>pick.classList.remove('drop');
+ pick.ondrop=e=>{e.preventDefault();pick.classList.remove('drop');if(e.dataTransfer.files.length===1)read(i,e.dataTransfer.files[0])};
+ ui[i]={file,input,status,grid,selects,texts};
+}
+function show(i){
+ const d=src[i],u=ui[i];
+ u.file.textContent=d.file||t('Open CSV or drop it here','Scegli o trascina qui il CSV');
+ u.input.setAttribute('aria-label',names[i]+' CSV');
+ u.grid.hidden=!d.rows.length;u.status.hidden=!d.file;
+ u.status.className=d.error?'alert':'';
+ u.status.textContent=d.error?msg(d.error):d.loading?t('Reading…','Lettura…'):d.rows.length+t(' rows',' righe');
+ for(const k of [...keys,'scope']){
+  const sel=u.selects[k];u.texts[k].textContent=t(...fields[k]);
+  sel.replaceChildren();
+  if(!d.rows.length)continue;
+  if(k==='scope'){
+   sel.append(opt('',t('Choose…','Scegli…')));
+   for(const [client,count] of d.clients)sel.append(opt(client,client+' · '+count+t(' rows',' righe')));
+   sel.disabled=!d.clients.size;sel.value=d.scope;
+  }else{
+   sel.append(opt('',k==='id'?t('Row number','Numero riga'):k==='name'||k==='type'?t('Skip','Ignora'):t('Choose…','Scegli…')));
+   d.head.forEach((v,n)=>{
+    const a=opt(String(n),v),kind=known.get(tidy(v));
+    if((k==='serial'||k==='client')&&kind&&kind!==k)a.disabled=true;
+    sel.append(a);
+   });
+   sel.value=d.map[k];
+  }
+ }
+}
+function ready(){return src.every(d=>!d.error&&d.rows.length&&d.map.client&&d.map.serial&&d.clients.has(d.scope))}
+function sync(){
+ const complete=ready();
+ $('choice').hidden=!src.every(d=>d.rows.length);
+ $('run').disabled=!complete||!$('same').checked;
+ $('same').disabled=!complete;
+ $('accept').textContent=complete?t('I confirm that ','Confermo che ')+names[0]+' '+src[0].scope+t(' and ',' e ')+names[1]+' '+src[1].scope+t(' refer to the same client and period. I checked the column mappings.',' si riferiscono allo stesso cliente e periodo. Ho controllato le colonne scelte.'):msg('choose');
+ $('demo-tag').hidden=!demo;$('reset').disabled=!src.some(d=>d.file);
+ $('demo').disabled=!demo&&src.some(d=>d.file);
+ $('problem').hidden=!error;$('problem').textContent=error?msg(error):'';
+}
+
+function compare(){
+ const rows=[],groups=new Map(),included=[0,0],codes=['ninja','halo'];
+ const namesOn=src.every(d=>d.map.name),typesOn=src.every(d=>d.map.type);
+ function add(issues,key,sets){
+  rows.push({reason:issues.join('|'),key,sets});
+ }
+ src.forEach((d,i)=>{
+  const seen=new Set();
+  d.rows.forEach((row,n)=>{
+   if(row[d.map.client]!==d.scope)return;
+   included[i]++;
+   const val=k=>{
+    const v=d.map[k]?row[d.map[k]]:'';
+    if(unsafe.test(v)||v.length>256)fail('bad');
+    return v.trim();
+   };
+   const rec={id:d.map.id?val('id'):'#'+(n+2),name:val('name'),type:val('type')};
+   if(!rec.id||rec.id.includes('|')||seen.has(rec.id))fail('id');
+   seen.add(rec.id);
+   const key=serial(val('serial'));
+   if(!key){const sets=[[],[]];sets[i].push(rec);add(['missing_serial_'+codes[i]],'',sets);return}
+   if(!groups.has(key))groups.set(key,[[],[]]);groups.get(key)[i].push(rec);
+  });
+ });
+ let paired=0,clean=0;
+ const types=new Map([['Desktop','WINDOWS_WORKSTATION'],['Laptop','WINDOWS_WORKSTATION'],['Printer','NMS_PRINTER']]);
+ for(const key of [...groups.keys()].sort()){
+  const sets=groups.get(key),issues=[];
+  sets.forEach((side,i)=>{
+   if(!side.length)issues.push('unseen_'+codes[i]);
+   else if(side.length>1)issues.push('duplicate_'+codes[i]);
+  });
+  if(!issues.length){
+   paired++;
+   const [a,b]=sets.map(v=>v[0]);
+   if(namesOn){
+    if(!a.name)issues.push('missing_name_ninja');
+    if(!b.name)issues.push('missing_name_halo');
+    if(a.name&&b.name&&a.name.toLowerCase()!==b.name.toLowerCase())issues.push('name_mismatch');
+   }
+   if(typesOn){
+    if(!a.type)issues.push('missing_type_ninja');
+    if(!b.type)issues.push('missing_type_halo');
+    else if(!types.has(b.type))issues.push('unmapped_type_halo');
+    else if(a.type&&a.type.toUpperCase()!==types.get(b.type))issues.push('type_mismatch');
+   }
+   if(!issues.length)clean++;
+  }
+  if(issues.length)add(issues,key,sets);
+ }
+ return {rows,paired,clean,included,namesOn,typesOn};
+}
+function run(){
+ if(!ready()||!$('same').checked)return;
+ try{
+  if(src[0].head.join('\0')===src[1].head.join('\0')&&src[0].rows.length===src[1].rows.length&&src[0].rows.every((r,i)=>r.join('\0')===src[1].rows[i].join('\0')))fail('same');
+  answer=compare();error='';page=0;sync();render('');
+  $('results-head').focus({preventScroll:true});$('results').scrollIntoView();
+ }catch(e){answer=null;error=e.message;$('results').hidden=true;sync()}
+}
+const pageSize=20;
+function render(filter){
+ const a=answer;if(!a)return;
+ $('results').hidden=false;
+ $('badge').textContent=demo?t('Sample data','Dati di esempio'):t('Local CSV','CSV locali');
+ $('scope').textContent=src.map((d,i)=>names[i]+' '+d.scope+' · '+a.included[i]+'/'+d.rows.length+t(' rows',' righe')).join('  /  ');
+ $('stats').replaceChildren();
+ for(const [n,s] of [[a.paired,t('Unique serial pairs','Coppie per seriale univoco')],[a.clean,t('Pairs with no flags','Coppie senza rilievi')],[a.rows.length,t('Exceptions to review','Eccezioni da verificare')]]){
+  const cell=node('div');cell.append(node('b',n),s);$('stats').append(cell);
+ }
+ const context=[t('Serial','Seriale')];
+ if(a.namesOn)context.push(t('Name','Nome'));
+ if(a.typesOn)context.push(t('Type','Tipo'));
+ $('checked').textContent=t('Fields compared · ','Campi confrontati · ')+context.join(' / ');
+ $('download').disabled=!a.rows.length;
+ $('filter').replaceChildren(opt('',t('All exceptions','Tutte le eccezioni')));
+ const count=new Map();
+ for(const r of a.rows)count.set(r.reason,(count.get(r.reason)||0)+1);
+ for(const [key,n] of count)$('filter').append(opt(key,issue(key)+' ('+n+')'));
+ $('filter').value=filter;$('filter').disabled=!a.rows.length;list();
+}
+function list(){
+ const key=$('filter').value,rows=answer.rows.filter(r=>!key||r.reason===key),total=rows.length;
+ $('found').textContent=total?t('Showing ','Risultati ')+(page*pageSize+1)+'–'+Math.min(total,(page+1)*pageSize)+' / '+total:t('No exceptions for the selected fields.','Nessuna eccezione nei campi selezionati.');
+ $('list').replaceChildren();
+ for(const r of rows.slice(page*pageSize,page*pageSize+pageSize)){
+  const entry=node('div'),why=node('div');
+  entry.className='entry';why.append(node('small',issue(r.reason)),node('strong',r.key||'—'));entry.append(why);
+  r.sets.forEach((items,i)=>{
+   const cell=node('div');
+   cell.append(node('small',names[i]));
+   if(!items.length)cell.append(node('span','—'));
+   for(const a of items.slice(0,6))cell.append(node('span',[a.id,a.name,a.type].filter(Boolean).join(' · ')));
+   if(items.length>6)cell.append(node('span','+ '+(items.length-6)+t(' more in CSV',' nel CSV')));
+   entry.append(cell);
+  });
+  $('list').append(entry);
+ }
+ $('pager').parentElement.hidden=total<=pageSize;
+ $('pager').textContent=(page+1)+' / '+Math.ceil(total/pageSize);$('prev').disabled=!page;$('next').disabled=(page+1)*pageSize>=total;
+}
+function download(name,data){
+ const b=new Blob(['\ufeff',data],{type:'text/csv;charset=utf-8'});
+ const a=node('a');a.href=URL.createObjectURL(b);a.download=name;document.body.append(a);
+ a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),3000);
+}
+function quote(value){
+ let v=String(value).replace(/[\r\n\t]/g,' ');
+ // Neutralise formula prefixes, including full-width variants and alternate CSV separators.
+ if(/^[\s'"\p{Cf}]*[=+\-@]/u.test(v.normalize('NFKC')))v="'"+v;
+ v=v.replace(/([;,][\s'"\p{Cf}]*)(?=[=+\-@＝＋－＠])/gu,"$1'");
+ return '"'+v.replace(/"/g,'""')+'"';
+}
+function exportAll(){
+ if(!answer?.rows.length)return;
+ const include=$('labels').checked,lines=[columns.map(quote).join(',')];
+ for(const row of answer.rows){
+  const pair=row.sets.every(v=>v.length===1);
+  const rec=[row.reason,row.key,...row.sets.map(items=>items.map(a=>a.id).join('|'))];
+  for(const key of ['name','type'])for(const items of row.sets)rec.push(include&&pair?items[0][key]:'');
+  lines.push(rec.map(quote).join(','));
+ }
+ download('msp-inventory-exceptions.csv',lines.join('\r\n')+'\r\n');
+}
+function translate(){
+ document.documentElement.lang=t('en','it');$('lang').textContent=t('IT','EN');
+ $('lang').setAttribute('aria-label',t('Italiano','English'));
+ $('mode').setAttribute('aria-label',t('Switch theme','Cambia tema'));
+ texts.forEach(([e,v])=>e.textContent=t(v,e.dataset.it));
+ for(let i=0;i<2;i++)show(i);
+ sync();render($('filter').value);
+}
+for(let i=0;i<2;i++){
+ setup(i);src[i]=blank();
+ $('sample'+i).onclick=()=>download('sample-'+names[i]+'.csv',samples[i].trimEnd().replace(/\n/g,'\r\n')+'\r\n');
+}
+document.documentElement.classList.toggle('light',matchMedia('(prefers-color-scheme: light)').matches);
+$('mode').onclick=()=>document.documentElement.classList.toggle('light');
+$('lang').onclick=()=>{it=!it;translate()};
+$('demo').onclick=()=>{
+ reset();demo=true;
+ for(let i=0;i<2;i++){
+  loadData(i,samples[i],'sample-'+names[i]+'.csv');src[i].scope=['42','17'][i];show(i);
+ }
+ $('same').checked=true;sync();run();
+};
+$('reset').onclick=reset;$('same').onchange=sync;$('run').onclick=run;
+$('filter').onchange=()=>{page=0;list()};
+$('prev').onclick=()=>{page--;list();$('found').scrollIntoView()};
+$('next').onclick=()=>{page++;list();$('found').scrollIntoView()};
+$('download').onclick=exportAll;
+for(const kind of ['dragover','drop'])document.addEventListener(kind,e=>e.preventDefault());
+window.addEventListener('pagehide',reset);
+reset();translate();
+})();</script>
+</body></html>

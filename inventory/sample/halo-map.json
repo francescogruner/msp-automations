@@ -1,0 +1,12 @@
+{
+  "id": "id",
+  "client": "client_id",
+  "serial": "serial_number",
+  "name": "asset_name",
+  "type": "asset_type",
+  "classes": {
+    "Desktop": "WINDOWS_WORKSTATION",
+    "Laptop": "WINDOWS_WORKSTATION",
+    "Printer": "NMS_PRINTER"
+  }
+}

@@ -1,0 +1,8 @@
+id,client_id,serial_number,asset_name,asset_type
+200,17,abc-01,pc-01,Desktop
+201,17,ABC-02,PC-02,Laptop
+202,17,ABC-04,PC-04,Desktop
+203,17,ABC-05,PC-05,Desktop
+204,17,ABC-06,PC-06-OLD,Laptop
+205,17,ABC-07,PC-07,Printer
+206,17,ABC-08,PC-08-OLD,Printer

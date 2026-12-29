@@ -1,0 +1,83 @@
+[
+  {
+    "id": 100,
+    "organizationId": 42,
+    "nodeClass": "WINDOWS_WORKSTATION",
+    "approvalStatus": "APPROVED",
+    "system": {
+      "serialNumber": "ABC-01"
+    }
+  },
+  {
+    "id": 101,
+    "organizationId": 42,
+    "nodeClass": "WINDOWS_WORKSTATION",
+    "approvalStatus": "APPROVED",
+    "system": {
+      "serialNumber": "ABC-02"
+    }
+  },
+  {
+    "id": 102,
+    "organizationId": 42,
+    "nodeClass": "WINDOWS_WORKSTATION",
+    "approvalStatus": "APPROVED",
+    "system": {
+      "serialNumber": "ABC-03"
+    }
+  },
+  {
+    "id": 103,
+    "organizationId": 42,
+    "nodeClass": "WINDOWS_WORKSTATION",
+    "approvalStatus": "APPROVED",
+    "system": {
+      "serialNumber": "ABC-04"
+    }
+  },
+  {
+    "id": 104,
+    "organizationId": 42,
+    "nodeClass": "WINDOWS_WORKSTATION",
+    "approvalStatus": "APPROVED",
+    "system": {
+      "serialNumber": "ABC-04"
+    }
+  },
+  {
+    "id": 105,
+    "organizationId": 42,
+    "nodeClass": "WINDOWS_WORKSTATION",
+    "approvalStatus": "APPROVED",
+    "system": {
+      "serialNumber": "ABC-07"
+    }
+  },
+  {
+    "id": 106,
+    "organizationId": 42,
+    "nodeClass": "WINDOWS_WORKSTATION",
+    "approvalStatus": "APPROVED",
+    "system": {
+      "serialNumber": "To be filled by OEM"
+    }
+  },
+  {
+    "id": 107,
+    "organizationId": 42,
+    "nodeClass": "WINDOWS_SERVER",
+    "approvalStatus": "APPROVED",
+    "system": {
+      "serialNumber": "EXCLUDED1"
+    }
+  },
+  {
+    "id": 108,
+    "organizationId": 42,
+    "nodeClass": "WINDOWS_WORKSTATION",
+    "approvalStatus": "DECOMMISSIONED",
+    "system": {
+      "serialNumber": "EXCLUDED2"
+    }
+  }
+]

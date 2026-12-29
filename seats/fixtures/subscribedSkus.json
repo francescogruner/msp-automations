@@ -1,0 +1,26 @@
+{
+  "@odata.context": "https://graph.microsoft.com/v1.0/$metadata#subscribedSkus",
+  "value": [
+    {
+      "skuId": "aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaaa",
+      "skuPartNumber": "DEMO_CORE",
+      "appliesTo": "User",
+      "prepaidUnits": {"enabled": 20, "warning": 0, "suspended": 0, "lockedOut": 0},
+      "consumedUnits": 16
+    },
+    {
+      "skuId": "bbbbbbbb-bbbb-4bbb-8bbb-bbbbbbbbbbbb",
+      "skuPartNumber": "DEMO_PLUS",
+      "appliesTo": "User",
+      "prepaidUnits": {"enabled": 12, "warning": 0, "suspended": 0, "lockedOut": 0},
+      "consumedUnits": 9
+    },
+    {
+      "skuId": "cccccccc-cccc-4ccc-8ccc-cccccccccccc",
+      "skuPartNumber": "DEMO_EXTRA",
+      "appliesTo": "User",
+      "prepaidUnits": {"enabled": 5, "warning": 2, "suspended": 0, "lockedOut": 0},
+      "consumedUnits": 3
+    }
+  ]
+}
